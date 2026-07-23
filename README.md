@@ -1,29 +1,32 @@
 # PM Skills — Murthy Bhavaraju
 
-Two reusable **agent skills** I built for AI coding assistants (Claude Code / Codex) to turn raw product-management artifacts — research, competitive analysis, PRDs, prototypes, evals, and metrics — into portfolio- and executive-ready deliverables.
+A collection of reusable **agent skills** I built for AI coding assistants (Claude Code / Codex) that turn raw product-management artifacts — research, competitive analysis, PRDs, prototypes, evals, and metrics — into portfolio- and executive-ready deliverables.
 
-A "skill" is a self-contained instruction module (`SKILL.md`) that the assistant loads on demand. Each one encodes a repeatable PM workflow: how to scope the work, extract the product spine, enforce evidence rules, and produce a consistent, high-quality output.
+A "skill" is a self-contained instruction module (`SKILL.md`) the assistant loads on demand. Each one encodes a repeatable PM workflow: how to scope the work, extract the product spine, enforce evidence rules, and produce a consistent, high-quality output. Some ship with supporting scripts or eval sets.
 
-## Skills in this repo
+## The skills
 
-### 📁 `productdesignstory` — Product Design Story
-Turns existing product work into a concise, evidence-backed PM portfolio story that makes product judgment visible: problem → insight → options considered → MVP scope → prototype walkthrough → tradeoffs → metrics → next moves.
+| Skill | What it does | Output |
+|---|---|---|
+| [`competitive-monitor`](competitive-monitor/) | Runs a full competitive landscape analysis for a market domain — players, feature matrix, whitespace. | Structured competitive analysis (ships with an eval set) |
+| [`prd-from-research`](prd-from-research/) | Turns Week-1 research + a one-line feature hypothesis into a complete 10-section prototype PRD with a visible product-design spine, plus the eval input files. | PRD + `rubric.json` / `test-cases.json` / `thresholds.json` |
+| [`feedback-synthesizer`](feedback-synthesizer/) | Synthesizes a CSV of customer feedback / tickets / survey verbatims into ranked pain points with product-gap flags. | `feedback-summary.md` |
+| [`feature-summary-page`](feature-summary-page/) | Turns a feature folder (PRD + eval results + screenshots) into a portable single-page HTML executive one-pager. | Self-contained HTML (ships with a Python build script) |
+| [`exec-competitive-dashboard`](exec-competitive-dashboard/) | Synthesizes competitive analysis + customer feedback + company goals into a board/CEO-ready single-page dashboard. | Self-contained HTML dashboard |
+| [`productdesignstory`](productdesignstory/) | Turns existing product work into a concise, evidence-backed PM portfolio case study: problem → insight → options → MVP → tradeoffs → metrics → next moves. | Folder of Markdown (framing, case study, decision log, metrics readout) |
+| [`exec-product-story`](exec-product-story/) | Synthesizes product artifacts into a polished executive/investor HTML narrative: market pain → wedge → prototype → evidence → recommendation. | Self-contained HTML brief |
 
-**Produces** a self-contained folder of Markdown: `README`, product-design framing, portfolio case study, prototype walkthrough, decision log, and a metrics/eval readout.
+## Design principles baked into every skill
 
-**Design principles baked in:** lead with measurable outcome, name tradeoffs honestly, separate what a prototype *proves* from what stays *unproven*, and never invent metrics.
-
-### 📁 `exec-product-story` — Exec Product Story
-Synthesizes product artifacts into a polished, self-contained **HTML** narrative for executives, investors, or senior leadership: market pain → wedge → prototype → evidence → risks → recommendation.
-
-**Produces** a single self-contained HTML brief (inline CSS/SVG, no runtime fetches) with a defined section spine: hero thesis, product bet, market snapshot with sourced testimonials, executive case study, prototype flow chart, metrics/eval readout, and a strategic recommendation.
-
-**Design principles baked in:** lead with the business implication, use evidence sparingly and only when it supports the exact point, and clearly separate "proved" from "unproven."
+- **Lead with the measurable outcome** — no "improved user experience" without a concrete behavior or number.
+- **Name tradeoffs honestly** — strong product work shows what was intentionally *not* built.
+- **Separate proved from unproven** — a prototype's evidence is bounded; say so.
+- **Never invent metrics** — an absent metric is labeled as proposed or an open question.
 
 ## How to read these
 
-Each skill lives in its own folder with a `SKILL.md`. The YAML frontmatter defines the trigger (`description`); the body is the actual workflow, writing rules, output standards, and reusable templates. Open either `SKILL.md` to see the full craft.
+Each skill lives in its own folder with a `SKILL.md`. The YAML frontmatter defines the trigger (`description`); the body is the actual workflow, writing rules, output standards, and reusable templates. Open any `SKILL.md` to see the full craft.
 
 ## Using them
 
-Drop either folder into a Claude Code or Codex skills directory (`~/.claude/skills/` or `~/.codex/skills/`) and the assistant will invoke it automatically when a matching request comes in.
+Drop a skill folder into a Claude Code or Codex skills directory (`~/.claude/skills/` or `~/.codex/skills/`) and the assistant invokes it automatically when a matching request comes in.

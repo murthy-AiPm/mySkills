@@ -1,0 +1,23 @@
+{
+  "skill_name": "competitive-monitor",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Run competitive-monitor on smart retail CV. Use the standard competitor list.",
+      "expected_output": "A dated markdown file saved to research/ with a feature comparison matrix covering detection accuracy, edge vs. cloud, HITL model, hardware requirements, pricing model, and a whitespace analysis with named gaps and positioning bets.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Run a competitive landscape analysis on enterprise security — I want to know where the whitespace is and who to watch.",
+      "expected_output": "A dated markdown file saved to research/ with a feature comparison matrix covering camera-agnostic support, analytics depth, HITL workflow, pricing model, and a whitespace analysis with falsifiable positioning bets and a watch list.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "competitive-monitor NLP compliance — focus on how players handle PII redaction speed and active learning, those are the two dimensions I care about most.",
+      "expected_output": "A dated markdown file saved to research/ with a feature comparison matrix that prominently features PII redaction speed and active learning, plus a whitespace analysis relevant to compliance automation.",
+      "files": []
+    }
+  ]
+}
